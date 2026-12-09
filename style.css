@@ -1,0 +1,50 @@
+* { box-sizing: border-box; } /* 讓 GitHub Pages 介面元件尺寸計算包含邊框與內距。 */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; font-family: system-ui, "Noto Sans TC", sans-serif; } /* 讓場景鋪滿視窗並使用繁體中文常用字型。 */
+body { background: #7caab0; } /* 在 Three.js 載入前顯示較沉穩的藍綠色背景。 */
+#three-scene { position: fixed; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; } /* 將 Three.js 場景固定於頁面底層。 */
+canvas.p5Canvas { position: fixed !important; inset: 0; z-index: 1; pointer-events: none; } /* 將透明 p5 畫布疊在 3D 場景上方。 */
+#game-ui { position: fixed; inset: 0; z-index: 2; pointer-events: none; color: #233844; } /* 建立不阻擋場景滑鼠操作的介面層。 */
+.hud { position: absolute; top: 20px; left: 20px; width: min(390px, calc(100vw - 40px)); padding: 16px 18px; border: 1px solid rgba(191,219,218,.72); border-radius: 18px; background: rgba(220,232,224,.9); box-shadow: 0 8px 26px rgba(18,39,43,.27); backdrop-filter: blur(12px); } /* 使用較深的半透明底色加強左上資訊對比。 */
+.brand { color: #23596a; font-size: 19px; font-weight: 850; letter-spacing: .04em; } /* 設定遊戲標題的顏色與字重。 */
+.brand span { display: block; margin-top: 2px; color: #78939a; font-size: 11px; font-weight: 600; letter-spacing: .12em; } /* 顯示探索玩法的副標題。 */
+.progress { margin-top: 13px; color: #d7782e; font-size: 16px; font-weight: 800; letter-spacing: .02em; } /* 強調六個題目的完成狀態。 */
+.complete { margin-top: 10px; padding: 9px 11px; border-radius: 11px; color: #286d50; background: #dcf4e4; font-weight: 800; } /* 顯示全部答對時的完成訊息。 */
+.settings { position: absolute; left: 20px; bottom: 20px; width: 250px; padding: 16px; border: 1px solid rgba(191,219,218,.72); border-radius: 18px; background: rgba(220,232,224,.93); box-shadow: 0 8px 26px rgba(18,39,43,.27); backdrop-filter: blur(12px); pointer-events: auto; } /* 將角色設定與排行榜置於對比清晰的左下卡片。 */
+.settings h2 { margin: 0 0 11px; color: #23596a; font-size: 15px; } /* 設定角色設定標題樣式。 */
+.settings label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 7px 0; color: #49626b; font-size: 12px; font-weight: 650; } /* 對齊暱稱和外觀設定欄位。 */
+.settings input[type="text"], .settings input:not([type]) { width: 140px; min-width: 0; padding: 6px 8px; border: 1px solid #d5e4e6; border-radius: 8px; color: #28444b; background: #fff; } /* 設定暱稱輸入欄位外觀。 */
+.settings input[type="color"] { width: 40px; height: 27px; padding: 2px; border: 1px solid #d5e4e6; border-radius: 7px; background: #fff; } /* 設定上衣與頭髮顏色選擇器尺寸。 */
+.settings label.check { display: inline-flex; margin: 8px 6px 4px 0; font-size: 11px; } /* 將帽子、背包和寵物選項排列成緊湊標籤。 */
+.settings label.check input { accent-color: #3b9b79; } /* 使用湖畔綠色勾選方塊。 */
+.settings button, .choices button { border: 0; border-radius: 10px; color: white; background: #328b7d; font: inherit; font-weight: 750; cursor: pointer; transition: transform .16s ease, background .16s ease; } /* 設定所有可操作按鈕的共同外觀。 */
+.settings button { width: 100%; margin-top: 8px; padding: 9px; font-size: 12px; } /* 設定套用角色按鈕的尺寸。 */
+.settings button:hover, .choices button:hover:not(:disabled) { transform: translateY(-1px); background: #267466; } /* 滑鼠移到按鈕時顯示互動回饋。 */
+.settings p { margin: 10px 0 0; color: #52696e; font-size: 10px; line-height: 1.55; } /* 使用較深文字顯示鍵盤、鏡頭和滑鼠操作說明。 */
+.multiplayer { margin: 10px 0 0; color: #31555a; font-size: 11px; font-weight: 750; } /* 顯示多人連線狀態。 */
+.leaderboard { margin: 8px 0 0; padding: 0; color: #31484c; font-size: 11px; line-height: 1.65; list-style: none; } /* 以清楚的深色文字列出完賽排行榜。 */
+.chat-panel { position: absolute; right: 20px; bottom: 20px; width: min(280px, calc(100vw - 32px)); padding: 12px; border: 1px solid rgba(191,219,218,.72); border-radius: 16px; color: #263f43; background: rgba(220,232,224,.94); box-shadow: 0 8px 26px rgba(18,39,43,.32); pointer-events: auto; } /* 建立可與同房間玩家交流的聊天室。 */
+.chat-title { margin-bottom: 7px; color: #23596a; font-size: 13px; font-weight: 800; } /* 強調班級聊天室標題。 */
+.chat-log { display: flex; max-height: 150px; flex-direction: column; gap: 4px; overflow-y: auto; color: #31484c; font-size: 11px; line-height: 1.45; } /* 讓新聊天內容可捲動查看。 */
+.chat-message { overflow-wrap: anywhere; } /* 允許較長的訊息自動換行。 */
+.chat-message.system { color: #647d77; font-style: italic; } /* 以柔和顏色區分伺服器系統訊息。 */
+.chat-form { display: flex; gap: 6px; margin-top: 8px; } /* 將聊天輸入欄和傳送按鈕排列在同一列。 */
+.chat-form input { width: 100%; min-width: 0; padding: 7px 8px; border: 1px solid #aebfba; border-radius: 8px; color: #263f43; background: #e8eee5; font: inherit; font-size: 11px; } /* 設定對比清晰的聊天輸入欄。 */
+.chat-form button { padding: 6px 10px; border: 0; border-radius: 8px; color: #f1f3e8; background: #286d63; font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; } /* 設定聊天室傳送按鈕。 */
+#stamp-labels { position: absolute; inset: 0; pointer-events: none; } /* 建立投影在 3D 集點上方的標籤圖層。 */
+#remote-labels { position: absolute; inset: 0; pointer-events: none; } /* 建立其他玩家暱稱的投影圖層。 */
+.remote-label { position: absolute; transform: translate(-50%, -50%); padding: 4px 8px; border: 1px solid rgba(47,77,76,.7); border-radius: 20px; color: #eef0df; background: rgba(31,53,53,.9); box-shadow: 0 2px 8px rgba(0,0,0,.3); font-size: 10px; font-weight: 750; white-space: nowrap; } /* 使用深底淺字顯示其他玩家的暱稱。 */
+.point-label { position: absolute; transform: translate(-50%, -50%); padding: 7px 12px; border: 1px solid rgba(197,218,214,.95); border-radius: 99px; color: #253f45; background: rgba(224,233,222,.97); box-shadow: 0 4px 14px rgba(13,34,38,.3); font: 750 11px system-ui, sans-serif; white-space: nowrap; cursor: pointer; pointer-events: auto; transition: transform .15s ease, background .15s ease; } /* 建立對比清晰且可點選的淺色膠囊題目標籤。 */
+.point-label:hover { transform: translate(-50%, -50%) scale(1.06); background: #fff4e8; } /* 滑鼠移到題目標籤時顯示橘色提示。 */
+.quiz { position: absolute; left: 50%; top: 50%; width: min(430px, calc(100vw - 32px)); padding: 22px; transform: translate(-50%, -50%); border: 1px solid rgba(191,219,218,.85); border-radius: 22px; background: rgba(220,232,224,.98); box-shadow: 0 18px 55px rgba(10,27,30,.42); pointer-events: auto; } /* 使用柔和暗色陰影和低亮度底色顯示數學問答視窗。 */
+.quiz h2 { margin: 0; color: #2f756c; font-size: 17px; } /* 設定題目地點標題。 */
+.question-text { margin: 14px 0; color: #334b50; font-size: 24px; font-weight: 850; } /* 放大顯示數學題目。 */
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; } /* 將四個答案排列成兩欄。 */
+.choices button { min-height: 42px; padding: 10px; background: #4c9e8d; text-align: left; } /* 設定四選一答案按鈕。 */
+.choices button:disabled { opacity: .65; cursor: default; } /* 顯示答對後停用的答案按鈕狀態。 */
+.answer-result { min-height: 24px; margin: 12px 0 0; font-weight: 850; } /* 預留答題回饋訊息高度。 */
+.answer-result.correct { color: #309161; } /* 使用綠色呈現正確答案。 */
+.answer-result.incorrect { color: #d35150; } /* 使用紅色呈現錯誤答案。 */
+.location-info { margin: 8px 0 0; padding-top: 10px; border-top: 1px solid #e8eeee; color: #71858a; font-size: 12px; line-height: 1.6; } /* 在題目下方顯示位置說明。 */
+.toast { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); padding: 10px 16px; border-radius: 30px; color: #edf2e8; background: rgba(27,48,50,.96); box-shadow: 0 5px 16px rgba(10,24,27,.4); font-size: 13px; font-weight: 700; } /* 顯示對比清晰的角色移動與操作提示。 */
+[hidden] { display: none !important; } /* 確保 hidden 屬性可隱藏題目及提示介面。 */
+@media (max-width: 640px) { .hud { top: 10px; left: 10px; width: min(300px, calc(100vw - 20px)); padding: 12px; } .settings { left: 10px; right: auto; bottom: 10px; width: min(210px, calc(50vw - 15px)); padding: 12px; } .chat-panel { right: 10px; bottom: 10px; width: min(230px, calc(50vw - 15px)); } .brand { font-size: 16px; } .progress { font-size: 13px; } } /* 在手機螢幕縮小並調整角色與聊天室位置。 */
